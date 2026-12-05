@@ -1,0 +1,7 @@
+(footprint "hnihtcud" (version 20240108) (generator "pcbnew")
+ (layer "F.Cu")
+ (attr board_only exclude_from_pos_files exclude_from_bom)
+ (fp_text reference "G***" (at 0 -2) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))))
+ (fp_text value "hnihtcud" (at 0 2) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+ (fp_text user "hnihtcud" (at 0 0) (layer "F.SilkS") (effects (font (size 1.2 1.2) (thickness 0.18) italic)))
+)

@@ -94,7 +94,7 @@ Tụ decoupling được đặt gần các chân nguồn của MCU. Via xuyên l
 | Khoảng cách đồng đến mép PCB | 0,50 mm |
 | Clearance / bề rộng tối thiểu của vùng đổ đồng | 0,50 mm / 0,25 mm |
 
-Bản KiCad dùng để đối chiếu có 0 kết nối thiếu trong DRC, với cảnh báo về các đảo đồng cô lập và thư viện footprint trong môi trường kiểm tra.
+Bản KiCad dùng để đối chiếu có 0 kết nối thiếu trong DRC.
 
 ## 6. Tài liệu tham khảo
 

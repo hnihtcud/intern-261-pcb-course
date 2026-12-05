@@ -1,5 +1,6 @@
 # Board phát triển STM32F407VET6
 [Board phát triển STM32F407VET6](TaskPCB/)
+
 ## Mục lục
 
 1. [Tổng quan](#1-tổng-quan)
@@ -68,31 +69,46 @@ Mỗi khối có một trang và một dải số riêng. Khi lắp ráp, có th
 
 ## 5. Layout PCB
 
-[Bản vẽ layout (PDF, 4 lớp đồng)](Layout/STM32F407.pdf)
+### 5.1. Layout tổng thể PCB 4 lớp
 
-![Bố trí linh kiện và đường mạch trên PCB STM32F407](Images/layout4lop.jpg)
+![Layout tổng thể PCB STM32F407 với bốn lớp đồng](Images/layout4lop.jpg)
 
-| Lớp | Cách sử dụng |
-|---|---|
-| `F.Cu` | Lắp linh kiện, đi dây và phủ đồng GND |
-| `In1.Cu` | Vùng đồng nguồn +3,3 V |
-| `In2.Cu` | Vùng đồng GND |
-| `B.Cu` | Đi dây, bố trí một phần linh kiện và phủ đồng GND |
+*Hình 5.1 — Layout tổng thể. Ảnh hiển thị các lớp đồng chồng lên nhau cùng với vị trí linh kiện, đường mạch và via trên board.*
 
-![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop1.jpg)
-![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop2.jpg)
-![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop3.jpg)
-![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop4.jpg)
+[Bản vẽ layout PDF — mỗi lớp đồng trên một trang riêng](Layout/STM32F407.pdf)
 
-Tụ decoupling được đặt gần các chân nguồn của MCU. Via xuyên lớp nối các điểm nguồn và GND với vùng đồng tương ứng. Đường cấp 5 V dùng bề rộng 0,60 mm và các nhánh phân phối 3,3 V chủ yếu dùng 0,50 mm.
+### 5.2. Layout từng lớp đồng
 
-| Hạng mục | Giá trị |
-|---|---|
-| Bề rộng dây mặc định / tối thiểu | 0,20 mm / 0,20 mm |
-| Khoảng cách đồng mặc định | 0,20 mm |
-| Via xuyên lớp (đường kính pad / lỗ khoan) | 0,60 mm / 0,30 mm |
-| Khoảng cách đồng đến mép PCB | 0,50 mm |
-| Clearance / bề rộng tối thiểu của vùng đổ đồng | 0,50 mm / 0,25 mm |
+| **Lớp 1 — F.Cu (mặt trên)** | **Lớp 2 — In1.Cu (nguồn 3,3 V)** |
+| :---: | :---: |
+| ![Lớp đồng 1 F.Cu](Images/layout_lop1.jpg) | ![Lớp đồng 2 In1.Cu](Images/layout_lop2.jpg) |
+| *Hình 5.2 — Lớp đi dây mặt trên, bố trí phần lớn linh kiện và phủ đồng GND.* | *Hình 5.3 — Lớp trong thứ nhất, có vùng đồng phân phối nguồn +3,3 V.* |
+
+| **Lớp 3 — In2.Cu (GND)** | **Lớp 4 — B.Cu (mặt dưới)** |
+| :---: | :---: |
+| ![Lớp đồng 3 In2.Cu](Images/layout_lop3.jpg) | ![Lớp đồng 4 B.Cu](Images/layout_lop4.jpg) |
+| *Hình 5.4 — Lớp trong thứ hai, có vùng đồng GND làm đường hồi dòng.* | *Hình 5.5 — Lớp đi dây mặt dưới, bố trí một phần linh kiện và phủ đồng GND.* |
+
+### 5.3. Kỹ thuật layout và luật thiết kế
+
+**Kỹ thuật đã sử dụng**
+
+- **Phân bổ lớp đồng.** Hai lớp ngoài dùng để đi dây và phủ GND. Hai lớp trong dành vùng đồng riêng cho +3,3 V và GND.
+- **Đặt tụ decoupling gần chân nguồn MCU.** Tụ được bố trí gần các chân cấp nguồn của STM32F407 để giảm độ dài vòng dòng qua tụ.
+- **Dùng via xuyên lớp.** Via đưa đường mạch giữa hai mặt PCB và nối các điểm cấp nguồn hoặc GND vào vùng đồng tương ứng.
+- **Đi dây nguồn rộng hơn dây tín hiệu.** Đường cấp 5 V dùng bề rộng 0,60 mm. Các nhánh phân phối 3,3 V chủ yếu dùng 0,50 mm, với đoạn hẹp hơn ở một số vị trí nối chân.
+
+**Thông số luật thiết kế (design rules)**
+
+| Hạng mục | Giá trị | Phạm vi áp dụng |
+|---|---:|---|
+| Bề rộng dây mặc định | 0,20 mm | Net class `Default` |
+| Bề rộng dây tối thiểu | 0,20 mm | Giới hạn trong Board Setup |
+| Khoảng cách đồng (clearance) mặc định | 0,20 mm | Net class `Default` |
+| Via xuyên lớp (đường kính pad / lỗ khoan) | 0,60 / 0,30 mm | Kích thước via dùng trên board |
+| Khoảng cách đồng đến mép PCB | 0,50 mm | Từ đồng đến `Edge.Cuts` |
+| Khoảng hở vùng đổ đồng | 0,50 mm | Thiết lập của các vùng đổ đồng |
+| Bề rộng tối thiểu của vùng đổ đồng | 0,25 mm | Thiết lập của các vùng đổ đồng |
 
 Bản KiCad dùng để đối chiếu có 0 kết nối thiếu trong DRC.
 
@@ -102,4 +118,4 @@ Bản KiCad dùng để đối chiếu có 0 kết nối thiếu trong DRC.
 - [RM0090 — Reference manual STM32F4 — STMicroelectronics](https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf)
 - [AN4488 — Hướng dẫn thiết kế phần cứng STM32F4 — STMicroelectronics](https://www.st.com/resource/en/application_note/dm00115714.pdf)
 - [MCP2515 — Bộ điều khiển CAN qua SPI — Microchip](https://www.microchip.com/en-us/product/MCP2515)
-- [SN65HVD230 — Bộ thu phát CAN 3,3 V — Texas Instruments](https://www.ti.com/product/SN65HVD230)s
+- [SN65HVD230 — Bộ thu phát CAN 3,3 V — Texas Instruments](https://www.ti.com/product/SN65HVD230)

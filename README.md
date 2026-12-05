@@ -102,5 +102,4 @@ Bản KiCad dùng để đối chiếu có 0 kết nối thiếu trong DRC, vớ
 - [RM0090 — Reference manual STM32F4 — STMicroelectronics](https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf)
 - [AN4488 — Hướng dẫn thiết kế phần cứng STM32F4 — STMicroelectronics](https://www.st.com/resource/en/application_note/dm00115714.pdf)
 - [MCP2515 — Bộ điều khiển CAN qua SPI — Microchip](https://www.microchip.com/en-us/product/MCP2515)
-- [SN65HVD230 — Bộ thu phát CAN 3,3 V — Texas Instruments](https://www.ti.com/product/SN65HVD230)
-- [intern-261-pcb-course — Mẫu trình bày tài liệu PCB](https://github.com/quangtin194/intern-261-pcb-course)
+- [SN65HVD230 — Bộ thu phát CAN 3,3 V — Texas Instruments](https://www.ti.com/product/SN65HVD230)s

@@ -83,6 +83,7 @@ Mỗi khối có một trang và một dải số riêng. Khi lắp ráp, có th
 ![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop2.jpg)
 ![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop3.jpg)
 ![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop4.jpg)
+
 Tụ decoupling được đặt gần các chân nguồn của MCU. Via xuyên lớp nối các điểm nguồn và GND với vùng đồng tương ứng. Đường cấp 5 V dùng bề rộng 0,60 mm và các nhánh phân phối 3,3 V chủ yếu dùng 0,50 mm.
 
 | Hạng mục | Giá trị |

@@ -79,8 +79,10 @@ Mỗi khối có một trang và một dải số riêng. Khi lắp ráp, có th
 | `In2.Cu` | Vùng đồng GND |
 | `B.Cu` | Đi dây, bố trí một phần linh kiện và phủ đồng GND |
 
-![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layers.png)
-
+![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop1.png)
+![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop2.png)
+![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop3.png)
+![Bốn lớp đồng STM32F407 theo thứ tự từ mặt trên đến mặt dưới](Images/layout_lop4.png)
 Tụ decoupling được đặt gần các chân nguồn của MCU. Via xuyên lớp nối các điểm nguồn và GND với vùng đồng tương ứng. Đường cấp 5 V dùng bề rộng 0,60 mm và các nhánh phân phối 3,3 V chủ yếu dùng 0,50 mm.
 
 | Hạng mục | Giá trị |
